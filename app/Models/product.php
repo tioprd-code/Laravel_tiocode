@@ -2,18 +2,20 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class product extends Model
+class Product extends Model
 {
-     protected $fillable = [
-        'user_id',
-        'products_name',
-        'stock',
-        'price',
-     ];
-     public function user ()
-     {
-        return $this->belongTo;(user::class);
-     }
+    use HasFactory;
+
+    // Nama tabel (opsional jika sudah jamak, tapi aman untuk didefinisikan)
+    protected $table = 'products';
+
+    // Kolom yang boleh diisi sesuai migrasi kamu
+    protected $fillable = [
+        'products_name', 
+        'stock', 
+        'price'
+    ];
 }
